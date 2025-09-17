@@ -1,0 +1,14 @@
+{
+    "tw-license": {
+        "title": "TinyWiki License", 
+        "content_type":"bbcode",
+        "status":"published",
+        "file":"license.bbcode"
+    },
+    "tw-bootstrap-license": {
+        "title": "Bootstrap License",
+        "content_type": "bbcode",
+        "status":"published",
+        "file":"bs-license.bbcode"
+    }
+}

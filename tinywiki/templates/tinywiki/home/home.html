@@ -1,0 +1,32 @@
+{% extends base_template %}
+{% load i18n %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/default.min.css">
+{% endblock %}
+
+{% block content %}
+{% if page %}
+<h1>{{ page.title }}</h1>
+{{ page.html_content }}
+{% else %}
+<h1>Welcome to TinyWiki</h1>
+
+<p>{% blocktranslate %}You are seeing this welcome page because there is no Welcome page
+    configured for your Wiki. To configure a welcome page create a new page with the 
+    slug <i>tw-home</i> and put the content for your welcome-page there.{% endblocktranslate %}</p>
+<p>{% blocktranslate %}You can use Markdown or BBCode to write your pages. If you don't know
+    Markdown read the <a href="#">Guide for Markdown used by TinyWiki</a>. Or if you want to use
+    BBCode there is a <a href="#">Guide for BBCode used by TinyWiki</a> too.{% endblocktranslate %}
+</p>
+{% endif %}
+{% endblock content %}
+
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js"></script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>hljs.highlightAll();</script>
+{% endblock %}

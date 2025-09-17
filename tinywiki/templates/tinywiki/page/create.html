@@ -1,0 +1,16 @@
+{% extends "tinywiki/page/model-base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Create a new Wiki page" %}{% endblock title%}
+
+{% block form_buttons %}
+{% if use_bootstrap %}
+<div class="text-end">
+    <button class="btn btn-primary">{% translate "Create Page" %}</button>
+    <a class="btn btn-secondary" href="{% url 'tinywiki:home' %}">{% translate "Cancel" %}</a>
+</div>
+{% else %}
+<button type="submit">{% translate "Create Page" %}</button>
+<a class="button button-secondary" href="{% url 'tinywiki:home' %}">{% translate "Cancel" %}</a>
+{% endif %}
+{% endblock form_buttons %}

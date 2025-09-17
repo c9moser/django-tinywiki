@@ -21,6 +21,7 @@ urlpatterns = [
     path('',include("tinywiki.urls")),
     path("user/",include("user.urls")),
     path('admin/', admin.site.urls),
+    path('accounts/',include('allauth.urls')),
 ]
 
 if settings.DEBUG:

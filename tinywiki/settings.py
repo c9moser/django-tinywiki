@@ -1,6 +1,8 @@
 from pathlib import Path
 from django.conf import settings
 
+from django_project.settings import STATIC_URL
+
 TINYWIKI_USER_CONFIG = getattr(settings,
                                "TINYWIKI_USER_CONFIG", 
                                {
@@ -12,8 +14,21 @@ TINYWIKI_USER_LOOKUP = getattr(settings,
                                "TINYWIKI_USER_LOOKUP",
                                {'username':"TinyWiki"})
 
+TINYWIKI_BRAND_LOGO = getattr(settings,
+                              "TINYWIKI_BRAND_LOGO",
+                              None)
+TINYWIKI_BRAND_NAME = getattr(settings,
+                              "TINYWIKI_BRAND_NAME",
+                              "TinyWiki")
+
 TINYWIKI_BOOSTRAP_TAGS = {
     'img': {
         'class':'img-fluid',
     }
 }
+
+TINYWIKI_BASE_TEMPLATE = getattr(settings,
+                                 "TINYWIKI_BASE_TEMPLATE",
+                                 "tinywiki/base.html")
+
+USE_BOOTSTRAP = getattr(settings,"USE_BOOTSTRAP",False)

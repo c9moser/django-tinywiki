@@ -1,0 +1,107 @@
+{% extends base_template %}
+{% load i18n widget_tweaks %}
+
+{% block content %}
+<h1>{% block title %}{% endblock title%}</h1>
+<form method="POST"
+    id="wiki-page-form"
+    action="{% if create %}{% url "tinywiki:page-create" %}{% else %}{% url "tinywiki:page-edit" slug=form.instance.slug|default:"1" %}{% endif %}">
+    {% csrf_token %}
+    {% if use_bootstrap %}
+    <div class="form-floating mb-2">
+        {% with "form-control form-control-lg "|add:title_extra as title_class %}
+        {% render_field form.title class=title_class placeholder="{{ form.title.label }}" %}
+        {% endwith %}
+        <label for="{{ form.title.auto_id }}">{{ form.title.label }}</label>
+    </div>
+    <div class="form-floating mb-2">
+        {% with "form-control form-control-sm "|add:slug_extra as slug_class%}
+        {% render_field form.slug class=slug_class placeholder="{{ form.slug.label }}" %}
+        {% endwith %}
+        <label for="{{ form.slug.auto_id }}">{{ form.slug.label }}</label>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-2">
+            <div class="form-floating mb-2">
+                {% with "form-select form-select-sm "|add:content_type_extra as content_type_class %}
+                {% render_field form.content_type_data class=content_type_class %}
+                {% endwith %}
+                <label for="{{ for.content_type_data.auto_id }}">{{ form.content_type_data.label }}</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-floating mb-2">
+                {% with "form-select form-select-sm "|add:status_extra as status_class %}
+                {% render_field form.status_data class=status_class %}
+                {% endwith %}
+                <label for="{{ for.status_data.auto_id }}">{{ form.status_data.label }}</label>
+            </div>
+        </div>
+    </div>
+    <div class="form-floating mb-3">
+        {% with "form-control h-100 "|add:content_extra as content_class %}
+        {% render_field form.content  class=content_class rows="25"%}
+        {% endwith %}
+        <label for="{{ form.content.auto_id }}">{{ form.content.label }}</label>
+    </div>
+    <div class="text-end">
+        
+    </div>
+    {% else %}
+    <p>
+        {% with title_extra|default:"" as title_class %}
+        {{ form.title.label_tag }}{% render_field form.title class=Title_class %}
+        {% endwith %}
+    </p>
+    <p>
+        {% with slug_extra|default:"" as slug_class %}
+        {{ form.slug.label_tag }}{% render_field form.slug class=slug_class %}
+        {% endwith %}
+    </p>
+    <p>
+        {% with content_type_extra|default:"" as content_type_class %}
+        {{ form.content_type_data.label_tag }}{% render_field form.content_type_data class=content_type_class %}
+        {% endwith %}
+    </p>
+    <p>
+        {% with status_extra|default:"" as status_class %}
+        {{ form.status_data.label_tag }}{% render_field form.status_data class=status_class %}
+        {% endwith %}
+    </p>
+    <p>
+        {% with content_extra|default:"" as content_class %}
+        {{ form.content.label_tag }}{% render_field form.content class=content_class cols=80 rows=30 %}
+        {% endwith %}
+    </p>    
+    {% endif %} 
+    {% block form_buttons %}{% endblock form_buttons %}
+</form>
+{% endblock content%}
+
+{% block extra_scripts %}
+<script>
+document.getElementById("id_content").addEventListener('keydown',function(e) {
+    if (e.key == "Tab") {
+        e.preventDefault();
+        var start = this.selectionStart;
+        var end = this.selectionEnd;
+
+        console.log(this.value);
+        // set textarea value to: text before caret + 4 spaces + text after caret
+        this.value = this.value.substring(0,start) + "    " + this.value.substring(end);
+        this.selectionStart = this.selectionEnd = start + 4;
+    } 
+});
+
+document.addEventListener('keydown',function(e) {
+if (e.ctrlKey && e.key == "s") {
+        e.preventDefault();
+        
+        var form = document.getElementById('wiki-page-form');
+        form.action = form.action + "?save=1";
+        form.submit();
+    }
+});
+
+</script>
+{% endblock extra_scripts %}

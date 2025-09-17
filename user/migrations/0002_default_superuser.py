@@ -10,7 +10,7 @@ class Migration(migrations.Migration):
         from user.models import UserProfile
         from allauth.account.models import EmailAddress
         
-        if settings.DEBUG and UserProfile.objects.count() == 0:
+        if settings.DEBUG and UserProfile.objects.filter(is_superuser=True).count() == 0:
             user = UserProfile.objects.create_superuser("debug-admin","debug-admin@example.com","Pa55w.rd")
             account_emailaddress = EmailAddress.objects.create(user=user,email=user.email,verified=True,primary=True)
             

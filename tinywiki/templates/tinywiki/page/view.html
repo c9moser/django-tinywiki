@@ -1,0 +1,24 @@
+{% extends base_template %}
+{% load i18n %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/default.min.css">
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js"></script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>hljs.highlightAll();</script>
+{% endblock %}
+
+{% block content %}
+{% if user_can_edit_wiki_page %}
+    <a href="{% url 'tinywiki:page-edit' slug=page.slug %}">{% translate "Edit Page" %}</a>
+{% endif %}
+{% if user_can_delete_wiki_page %}
+<a href="#">Delete Page</a>
+{% endif %}
+<h1>{{ page.title }}</h1>
+{{ page.html_content }}
+{% endblock content %}

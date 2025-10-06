@@ -18,12 +18,12 @@ dependencies = [
 ]
 
 [tool.poetry]
-name = "__PROJECT_NAME__"
-version = "0.1.0"
+name = "django-tinywiki"
+version = "1.0.0"
 description = "django-app"
 readme = "README.md"
-package-mode = false
-#packages = [{include = "app", from = "src"}]
+package-mode = true
+packages = [{include = "tinywiki", from = "."}]
 
 
 [tool.poetry.group.uwsgi.dependencies]

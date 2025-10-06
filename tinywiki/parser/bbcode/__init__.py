@@ -1,6 +1,6 @@
 import bbcode
 from . import formatters
-PARSER = bbcode.Parser(newline="\n",escape_html=True)
+PARSER = bbcode.Parser(newline="\n",escape_html=True,replace_links=False)
 
 def _():
     for i in formatters.SIMPLE_FORMATTERS:

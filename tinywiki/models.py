@@ -8,6 +8,10 @@ from django.contrib.auth import get_user_model
 
 from tinywiki.enums import WIKI_CONTENT_TYPES, WIKI_PAGE_STATUS, WikiContentType, WikiPageStatus
 import markdown
+
+import bbcode as _bbcode
+from tinywiki.parser import bbcode
+
 from .parser import parse_bbcode
 from . import settings
 import tinywiki
@@ -121,4 +125,12 @@ class Image(models.Model):
                                     related_name="tinywiki_image_uploads")
     uploaded_at = models.DateTimeField(_("uploaded at"),
                                        auto_now_add=True)
+    
+    @property
+    def description_html(self)->str:
+        return _bbcode.render_html(self.description)
+    
+    @property
+    def description_html_safe(self)->SafeText:
+        return mark_safe(self.description_html)
    

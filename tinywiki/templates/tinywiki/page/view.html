@@ -1,11 +1,13 @@
 {% extends base_template %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/default.min.css">
 {% endblock %}
 {% block scripts %}
-<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js"></script>
+<script src="{% static 'tinywiki/js/htmx.min.js' %}"></script>
+<script src="{% static 'tinywiki/js/highlight.min.js' %}"></script>
+<script src="{% static 'tinywiki/js/bbcode.js' %}"></script>
 {% endblock %}
 
 {% block extra_scripts %}
@@ -17,8 +19,11 @@
     <a href="{% url 'tinywiki:page-edit' slug=page.slug %}">{% translate "Edit Page" %}</a>
 {% endif %}
 {% if user_can_delete_wiki_page %}
-<a href="#">Delete Page</a>
+<a href="{% url 'tinywiki:page-delete' slug=page.slug %}">{% translate "Delete Page" %}</a>
 {% endif %}
 <h1>{{ page.title }}</h1>
 {{ page.html_content }}
 {% endblock content %}
+
+{% block extra_body %}
+{% block %}

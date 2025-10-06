@@ -10,5 +10,11 @@
         "content_type": "bbcode",
         "status":"published",
         "file":"bs-license.bbcode"
+    },
+    "tw-bbcode": {
+        "title": "BBCode used by TinyWiki",
+        "content_type": "bbcode",
+        "status":"published",
+        "file":"bbcode.bbcode"
     }
 }

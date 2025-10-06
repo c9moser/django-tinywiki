@@ -12,12 +12,15 @@
 {% else %}
 <h1>Welcome to TinyWiki</h1>
 
-<p>{% blocktranslate %}You are seeing this welcome page because there is no Welcome page
-    configured for your Wiki. To configure a welcome page create a new page with the 
-    slug <i>tw-home</i> and put the content for your welcome-page there.{% endblocktranslate %}</p>
-<p>{% blocktranslate %}You can use Markdown or BBCode to write your pages. If you don't know
-    Markdown read the <a href="#">Guide for Markdown used by TinyWiki</a>. Or if you want to use
-    BBCode there is a <a href="#">Guide for BBCode used by TinyWiki</a> too.{% endblocktranslate %}
+
+<p style="text-align:justify">{% blocktranslate %}You are seeing this welcome page because there is no Welcome page
+    configured for your Wiki. To configure a welcome page {{ create_tw_home }} and put the content for your welcome-page there.{% endblocktranslate %}</p>
+<p style="text-align:justify">{% blocktranslate %}You can use BBCode or Markdown to write your pages. If you don't know
+    Markdown or BBCode there are two guides you can consult before you start editing your pages.{% endblocktranslate %}
+    <ol>
+        <li>{{ bbcode_guide }}</li>
+        <li>{{ markdown_guide }}</li>
+    </ol>
 </p>
 {% endif %}
 {% endblock content %}

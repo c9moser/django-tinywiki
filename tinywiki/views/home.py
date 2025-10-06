@@ -1,6 +1,9 @@
 from curses.ascii import isalpha
 from django.shortcuts import render
+from django.utils.safestring import mark_safe
+from django.urls import reverse
 
+from django_project.settings import STATIC_URL
 from tinywiki import settings
 from .base import View
 from django.http import HttpRequest,HttpResponse
@@ -18,12 +21,34 @@ class HomeView(View):
     def get(self,request):
         try:
             page = Page.objects.get(slug='tw-home')
+            if (not Page.status == WikiPageStatus.PUBLISHED
+                and not request.user.is_staff 
+                and not request.user.has_perm('page.view-all')):
+                page = None
+                
         except Page.DoesNotExist:
             page = None
+        if self.user_can_create_system_pages:
+            if settings.USE_BOOTSTRAP:
+                create_tw_home = f"<a class=\"icon-link icon-link-hover\" href={reverse("tinywiki:page",kwargs={'slug':'tw-home'})}>{_('create a new page with the slug <i>tw-home</i>')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg' }#house-add\" ></use></svg></a>"
+            else:
+                create_tw_home = f"<a href={reverse("tinywiki:page",kwargs={'slug':'tw-home'})}>{_('create a new page with the slug <i>tw-home</i>')}</a>"
+        else:
+            create_tw_home = "create a new page with the slug <i>tw-home</i>"
             
+        if settings.USE_BOOTSTRAP:
+            markdown_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page',kwargs={'slug':'tw-markdown'})}>{_('Guide for markdown used by TinyWiki')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg' }#journal\"></use></svg></a>"
+            bbcode_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page',kwargs={'slug':'tw-bbcode'})}>{_('Guide for BBCode used by TinyWiki')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg' }#journal\"></use></svg></a>"
+        else:
+            markdown_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page',kwargs={'slug':'tw-markdown'})}>{_('Guide for markdown used by TinyWiki')}</a>"
+            bbcode_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page',kwargs={'slug':'tw-bbcode'})}>{_('Guide for BBCode used by TinyWiki')}</a>"
         return render(request,
                       self.get_template_name(),
-                      self.get_context_data(page=page))
+                      self.get_context_data(page=page,
+                                            user_can_create_system_pages=self.user_can_create_system_pages,
+                                            create_tw_home=mark_safe(create_tw_home),
+                                            markdown_guide=mark_safe(markdown_guide),
+                                            bbcode_guide=mark_safe(bbcode_guide)))
 
 class TocView(View):
     template_name = "tinywiki/home/wiki-content.html"

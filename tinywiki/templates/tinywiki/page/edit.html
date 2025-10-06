@@ -4,13 +4,6 @@
 {% block title %}{% translate "Edit Wiki Page" %}{% endblock title%}
 
 {% block form_buttons %}
-{% if use_bootstrap %}
-<div class="text-end">
-    <button type="submit" class="btn btn-primary">{% translate "Save Changes" %}</button>
-    <a class="btn btn-secondary" href="{% url "tinywiki:page" form.instance.slug %}">{% translate "Cancel" %}</a>
-</div>
-{% else %}
 <button type="submit">{% translate "Save Changes" %}</button>
 <a class="button button-secondary" href="{% url "tinywiki:page" form.instance.slug %}">{% translate "Cancel" %}</a>
-{% endif %}
 {% endblock form_buttons %}

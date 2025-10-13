@@ -76,8 +76,8 @@ django_apps= [
 third_party_apps = [
     'allauth',
     'allauth.account',
-    'allauth.socialaccount',    
-    'allauth.socialaccount.providers.oauth2', # required for github 
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.oauth2', # required for github
     'allauth.socialaccount.providers.github',
     'allauth.socialaccount.providers.google',
     'allauth.socialaccount.providers.openid',

@@ -4,7 +4,7 @@ from django.conf import settings
 from django_project.settings import STATIC_URL
 
 TINYWIKI_USER_CONFIG = getattr(settings,
-                               "TINYWIKI_USER_CONFIG", 
+                               "TINYWIKI_USER_CONFIG",
                                {
                                    "username":"TinyWiki",
                                    "email":"tinywiki@example.com"
@@ -27,8 +27,12 @@ TINYWIKI_BOOSTRAP_TAGS = {
     }
 }
 
-TINYWIKI_BASE_TEMPLATE = getattr(settings,
-                                 "TINYWIKI_BASE_TEMPLATE",
-                                 "tinywiki/base.html")
+TINYWIKI_BASE_TEMPLATE = getattr(
+    settings,
+    "TINYWIKI_BASE_TEMPLATE",
+    getattr(settings,
+            "BASE_TEMPLATE",
+            "tinywiki/base.html")
+)
 
-USE_BOOTSTRAP = getattr(settings,"USE_BOOTSTRAP",False)
+USE_BOOTSTRAP = getattr(settings, "USE_BOOTSTRAP", False)

@@ -6,13 +6,13 @@ from django_project.settings import STATIC_URL
 TINYWIKI_USER_CONFIG = getattr(settings,
                                "TINYWIKI_USER_CONFIG",
                                {
-                                   "username":"TinyWiki",
-                                   "email":"tinywiki@example.com"
+                                   "username": "TinyWiki",
+                                   "email": "tinywiki@example.com"
                                })
 
 TINYWIKI_USER_LOOKUP = getattr(settings,
                                "TINYWIKI_USER_LOOKUP",
-                               {'username':"TinyWiki"})
+                               {'username': "TinyWiki"})
 
 TINYWIKI_BRAND_LOGO = getattr(settings,
                               "TINYWIKI_BRAND_LOGO",
@@ -23,7 +23,7 @@ TINYWIKI_BRAND_NAME = getattr(settings,
 
 TINYWIKI_BOOSTRAP_TAGS = {
     'img': {
-        'class':'img-fluid',
+        'class': 'img-fluid',
     }
 }
 

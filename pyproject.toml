@@ -42,6 +42,10 @@ django-browser-reload = "^1.18.0"
 [tool.poetry.group.linux.dependencies]
 uwsgi = {version = "^2.0.30", platform = "linux"}
 
+
+[tool.poetry.group.postgres.dependencies]
+psycopg2 = "^2.9.11"
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

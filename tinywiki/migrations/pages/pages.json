@@ -1,6 +1,6 @@
 {
     "tw-license": {
-        "title": "TinyWiki License", 
+        "title": "TinyWiki License",
         "content_type":"bbcode",
         "status":"published",
         "file":"license.bbcode"
@@ -14,7 +14,13 @@
     "tw-bbcode": {
         "title": "BBCode used by TinyWiki",
         "content_type": "bbcode",
-        "status":"published",
-        "file":"bbcode.bbcode"
+        "status": "published",
+        "file": "bbcode.bbcode"
+    },
+    "tw-markdown": {
+        "title": "Markdown used by TinyWiki",
+        "content_type": "markdown",
+        "status": "draft",
+        "file": "markdown.md"
     }
 }

@@ -64,7 +64,7 @@ ALLOWED_HOSTS = ENV.list("ALLOWED_HOSTS")
 
 
 # Application definition
-django_apps= [
+django_apps = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -102,27 +102,13 @@ MIDDLEWARE = [
     'allauth.account.middleware.AccountMiddleware',
 ]
 
-if DEBUG:
-    third_party_apps += [
-        "django_browser_reload",
-        "debug_toolbar",
-    ]
-    MIDDLEWARE = [
-        "debug_toolbar.middleware.DebugToolbarMiddleware",
-        *MIDDLEWARE,
-        'django_browser_reload.middleware.BrowserReloadMiddleware',
-    ]
-    import socket
-    hostname, _x, ips = socket.gethostbyname_ex(socket.gethostname())
-    podman_ips = [ip for ip in ips]
-    docker_ips = [ip[:-1] + "1" for ip in ips]
-    INTERNAL_IPS = podman_ips + docker_ips + ["127.0.0.1", "localhost"] + ["192.168.65.1"]
-
 INSTALLED_APPS = [
     *django_apps,
     *third_party_apps,
     *project_apps,
 ]
+
+
 
 ROOT_URLCONF = 'django_project.urls'
 
@@ -237,3 +223,25 @@ else:
     if _local_settings.is_file():
         from .local.settings_prod import *
 del _local_settings
+
+if DEBUG:
+    third_party_apps += [
+        "django_browser_reload",
+        "debug_toolbar",
+    ]
+    MIDDLEWARE = [
+        "debug_toolbar.middleware.DebugToolbarMiddleware",
+        *MIDDLEWARE,
+        'django_browser_reload.middleware.BrowserReloadMiddleware',
+    ]
+    import socket
+    hostname, _x, ips = socket.gethostbyname_ex(socket.gethostname())
+    podman_ips = [ip for ip in ips]
+    docker_ips = [ip[:-1] + "1" for ip in ips]
+    INTERNAL_IPS = podman_ips + docker_ips + ["127.0.0.1", "localhost"] + ["192.168.65.1"]
+
+    INSTALLED_APPS = [
+        *django_apps,
+        *third_party_apps,
+        *project_apps,
+    ]

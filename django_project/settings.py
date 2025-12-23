@@ -122,6 +122,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'tinywiki.context_processors.sidebar',
             ],
         },
     },
@@ -201,6 +202,12 @@ else:
     if ENV("EMAIL_BACKEND") != 'console':
         print("Email backend not known falling back to console!",file=sys.stderr)
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+
+CSP_DEFAULT_SRC = [
+    "'self'",
+    "https://youtube.com",
+]
 
 _secret_key = LOCAL_DIR / "secret_key.py"
 if _secret_key.is_file():

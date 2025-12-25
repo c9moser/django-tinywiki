@@ -477,6 +477,6 @@ def render_youtube_video(tag_name: str, value, options, parent, context):
     if settings.USE_BOOTSTRAP:
         return f"""<div class=""{' '.join(div_classes)}" {div_style}>
     <iframe class="{' '.join(classes)}" src="https://www.youtube.com/embgit ed/{options[tag_name]}?rel=0" allowfullscreen></iframe>
-</div>"""
+</div>"""  # noqa: E501
     else:
-        return f'<div {div_style}><iframe src="https://www.youtube.com/embed/{options[tag_name]}?rel=0" allowfullscreen></iframe></div>'
+        return f'<div {div_style}><iframe src="https://www.youtube.com/embed/{options[tag_name]}?rel=0" allowfullscreen></iframe></div>'  # noqa: E501

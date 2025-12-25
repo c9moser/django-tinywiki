@@ -64,7 +64,7 @@ FORMATTERS=[
     (('image', render_image), {'same_tag_closes': True}),
     (('img', render_image), {'same_tag_closes': True}),
     (('wiki-image', render_wiki_image), {'standalone': True}),
-    (('wimg', render_wiki_image),{'standalone': True}),
+    (('wimg', render_wiki_image), {'standalone': True}),
     (('table', render_table), {}),
     (('table-row', render_table_row), {}),
     (('tr', render_table_row), {}),

@@ -29,25 +29,27 @@ class HomeView(View):
             page = None
         if self.user_can_create_system_pages:
             if settings.USE_BOOTSTRAP:
-                create_tw_home = f"<a class=\"icon-link icon-link-hover\" href={reverse("tinywiki:page",kwargs={'slug':'tw-home'})}>{_('create a new page with the slug <i>tw-home</i>')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg' }#house-add\" ></use></svg></a>"
+                create_tw_home = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page', kwargs={'slug': 'tw-home'})}>{_('create a new page with the slug <i>tw-home</i>')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg'}#house-add\" ></use></svg></a>"  # noqa: E501
             else:
-                create_tw_home = f"<a href={reverse("tinywiki:page",kwargs={'slug':'tw-home'})}>{_('create a new page with the slug <i>tw-home</i>')}</a>"
+                create_tw_home = f"<a href={reverse('tinywiki:page', kwargs={'slug': 'tw-home'})}>{_('create a new page with the slug <i>tw-home</i>')}</a>"  # noqa: E501
         else:
             create_tw_home = "create a new page with the slug <i>tw-home</i>"
 
         if settings.USE_BOOTSTRAP:
-            markdown_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page',kwargs={'slug':'tw-markdown'})}>{_('Guide for markdown used by TinyWiki')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg' }#journal\"></use></svg></a>"
-            bbcode_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page',kwargs={'slug':'tw-bbcode'})}>{_('Guide for BBCode used by TinyWiki')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg' }#journal\"></use></svg></a>"
+            markdown_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page', kwargs={'slug': 'tw-markdown'})}>{_('Guide for markdown used by TinyWiki')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg' }#journal\"></use></svg></a>"  # noqa: E501
+            bbcode_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page', kwargs={'slug': 'tw-bbcode'})}>{_('Guide for BBCode used by TinyWiki')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg' }#journal\"></use></svg></a>"  # noqa: E501
         else:
-            markdown_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page',kwargs={'slug':'tw-markdown'})}>{_('Guide for markdown used by TinyWiki')}</a>"
-            bbcode_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page',kwargs={'slug':'tw-bbcode'})}>{_('Guide for BBCode used by TinyWiki')}</a>"
+            markdown_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page', kwargs={'slug': 'tw-markdown'})}>{_('Guide for markdown used by TinyWiki')}</a>"  # noqa: E501
+            bbcode_guide = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page', kwargs={'slug': 'tw-bbcode'})}>{_('Guide for BBCode used by TinyWiki')}</a>"  # noqa: E501
         return render(request,
                       self.get_template_name(),
-                      self.get_context_data(page=page,
-                                            user_can_create_system_pages=self.user_can_create_system_pages,
-                                            create_tw_home=mark_safe(create_tw_home),
-                                            markdown_guide=mark_safe(markdown_guide),
-                                            bbcode_guide=mark_safe(bbcode_guide)))
+                      self.get_context_data(
+                          page=page,
+                          user_can_create_system_pages=self.user_can_create_system_pages,
+                          create_tw_home=mark_safe(create_tw_home),
+                          markdown_guide=mark_safe(markdown_guide),
+                          bbcode_guide=mark_safe(bbcode_guide)))
+
 
 class TocView(View):
     template_name = "tinywiki/home/wiki-content.html"
@@ -59,9 +61,11 @@ class TocView(View):
             return cls.bs_template_name
         return cls.template_name
 
-    def get(self,request):
-        def mkdict(page:Page):
-            return {'slug':page.slug,'title':page.title, 'is_system':page.slug.startswith('tw-')}
+    def get(self, request):
+        def mkdict(page: Page):
+            return {'slug': page.slug,
+                    'title': page.title,
+                    'is_system': page.slug.startswith('tw-')}
 
         user = self.request.user
         if (user.is_staff or user.has_perm('page.read_all')):
@@ -107,12 +111,12 @@ class TocView(View):
             else:
                 toc_section = f"{key}..."
 
-            toc_section = ngettext("{toc_section} ({n} page)","{toc_section} ({n} pages)", count).format(
+            toc_section = ngettext("{toc_section} ({n} page)", "{toc_section} ({n} pages)", count).format(
                 toc_section=toc_section,
                 n=count,
             )
-            toc.append((toc_section,pages_0,pages_1))
+            toc.append((toc_section, pages_0, pages_1))
 
         return render(request,
                       self.get_template_name(),
-                      self.get_context_data(toc=toc,subtitle=_("Table of Contents")))
+                      self.get_context_data(toc=toc, subtitle=_("Table of Contents")))

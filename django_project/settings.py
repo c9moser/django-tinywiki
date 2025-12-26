@@ -20,19 +20,20 @@ from environ import Env
 BASE_DIR = Path(__file__).resolve().parent.parent
 LOCAL_DIR = Path(__file__).resolve().parent / "local"
 
+DEFAULT_SQLITE_DATABASE = str(BASE_DIR / 'db.sqlite3').replace('\\', '/')
 ENV = Env(
-    DEBUG=(bool,False),
-    DOTENV=(Path,LOCAL_DIR/'.env'),
-    DOTENV_PROD=(Path,LOCAL_DIR/'.env.prod'),
-    DOTENV_DEVEL=(Path,LOCAL_DIR/'.env.dev'),
-    DATABASE_URL=(str,f"sqlite:///{str(BASE_DIR/"db.sqlite3").replace("\\","/")}"),
-    ALLOWED_HOSTS=(list,['*']),
-    STATIC_URL=(str,"static/"),
-    STATIC_ROOT=(Path,BASE_DIR/".static"),
-    MEDIA_URL=(str,"media/"),
-    MEDIA_ROOT=(Path,BASE_DIR/".media"),
-    SECRET_KEY=(str,'django-insecure-tqis9c9@z_=cq36ic4h-l7h!ln8*@_*+e96z0m^-^mx_avdcw*'),
-    EMAIL_BACKEND=(str,"console"),
+    DEBUG=(bool, False),
+    DOTENV=(Path, LOCAL_DIR/'.env'),
+    DOTENV_PROD=(Path, LOCAL_DIR/'.env.prod'),
+    DOTENV_DEVEL=(Path, LOCAL_DIR/'.env.dev'),
+    DATABASE_URL=(str, f"sqlite:///{DEFAULT_SQLITE_DATABASE}"),
+    ALLOWED_HOSTS=(list, ['*']),
+    STATIC_URL=(str, "static/"),
+    STATIC_ROOT=(Path, BASE_DIR/".static"),
+    MEDIA_URL=(str, "media/"),
+    MEDIA_ROOT=(Path, BASE_DIR/".media"),
+    SECRET_KEY=(str, 'django-insecure-tqis9c9@z_=cq36ic4h-l7h!ln8*@_*+e96z0m^-^mx_avdcw*'),
+    EMAIL_BACKEND=(str, "console"),
 )
 
 _env_file = Path(ENV.path("DOTENV"))

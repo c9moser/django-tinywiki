@@ -1,7 +1,10 @@
 #!/bin/bash
 
 : ${UWSGI_BUFFER_SIZE:=32768}
-: ${UWSGI_SOCKET_NAME:=uwsgi.sock}
+: ${UWSGI_NAME:=uwsgi}
+: ${UWSGI_SOCKET_NAME:=${UWSGI_NAME}.sock}
+: ${UWSGI_LOG_NAME:=${UWSGI_NAME}.log}
+: ${UWSGI_LOG:=/data/run/${UWSGI_LOG_NAME}}
 : ${UWSGI_SOCKET:=/data/run/${UWSGI_SOCKET_NAME}}
 : ${UWSGI_PIDFILE_NAME:=uwsgi.pid}
 : ${UWSGI_PIDFILE:=/data/run/${UWSGI_SOCKET_NAME}}
@@ -49,7 +52,8 @@ if [ $# -eq 0 -o "$1" = "start" ]; then
             --buffer-size $UWSGI_BUFFER_SIZE \
             --vacuum \
             --venv "$venv" \
-            --home "$venv"
+            --home "$venv" \
+            --logto "$UWSGI_LOG"
         rc=$?
         if [ $rc -ne 0 ]; then
             echo "UWSGI Server not started" >&2

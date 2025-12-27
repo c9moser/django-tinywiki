@@ -215,8 +215,8 @@ def import_builtin_images(json_file: str | Path, user=None):
 
 
 def import_builtin_images_from_zip(zip_file: str | Path, user=None):
-    if not isinstance(zip, Path):
-        zip_file = Path(zip).resolve()
+    if not isinstance(zip_file, Path):
+        zip_file = Path(zip_file).resolve()
 
     if not zip_file.exists():
         raise ValueError(f"File \"{zip_file}\" does not exist!")

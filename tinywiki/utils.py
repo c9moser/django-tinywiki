@@ -215,8 +215,9 @@ def import_builtin_images(json_file: str | Path, user=None):
 
 
 def import_builtin_images_from_zip(zip: str | Path, user=None):
-    if isinstance(zip, str):
+    if not isinstance(zip, Path):
         zip = Path(zip).resolve()
+
     if not zip.exists():
         raise ValueError(f"File \"{zip}\" does not exist!")
     if not zip.isfile():
@@ -361,6 +362,7 @@ def export_wiki_content(app: str,
             else:
                 BuiltinImages.objects.create(app=app, prefix=prefix, version=image_version)
     return True
+
 
 def export_tinywiki_wiki_content(filename=None):
     if filename is None:

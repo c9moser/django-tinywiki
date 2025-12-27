@@ -26,7 +26,7 @@ class Command(BaseCommand):
             raise CommandError("No file to import specified")
 
 
-        file = Path(options['file']).resolve()
+        file = Path(options['file'][0]).resolve()
         print(f"Importing from {file} ...")
 
         if not file.exists():

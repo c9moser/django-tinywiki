@@ -2,6 +2,8 @@
 
 from django.db import migrations
 from .. import settings
+
+
 class Migration(migrations.Migration):
     dependencies = [
         ('tinywiki', '0001_initial'),
@@ -31,21 +33,21 @@ class Migration(migrations.Migration):
         ]
 
         GROUPS = [
-            ('tinywiki-moderator',('tinywiki-read-all',
-                                   'tinywiki-delete-all',
-                                   'tinywiki-edit-all',
-                                   'tinywiki-create')),
-            ('tinywiki-author',('tinywiki-create',
-                                'tinywiki-edit',
-                                'tinywiki-delete')),
-            ('tinywiki-reader',('tinywiki-read-all',)),
-            ('tinywiki-admin',('tinywiki-read-all',
-                               'tinywiki-create',
-                               'tinywiki-create-system',
-                               'tinywiki-delete-all',
-                               'tinywiki-delete-system',
-                               'tinywiki-edit-all',
-                               'tinywiki-edit-system'))
+            ('tinywiki-moderator', ('tinywiki-read-all',
+                                    'tinywiki-delete-all',
+                                    'tinywiki-edit-all',
+                                    'tinywiki-create')),
+            ('tinywiki-author', ('tinywiki-create',
+                                 'tinywiki-edit',
+                                 'tinywiki-delete')),
+            ('tinywiki-reader', ('tinywiki-read-all',)),
+            ('tinywiki-admin', ('tinywiki-read-all',
+                                'tinywiki-create',
+                                'tinywiki-create-system',
+                                'tinywiki-delete-all',
+                                'tinywiki-delete-system',
+                                'tinywiki-edit-all',
+                                'tinywiki-edit-system'))
         ]
 
         perm_mapping = {}
@@ -54,30 +56,32 @@ class Migration(migrations.Migration):
             permission = Permission.objects.create(codename=perm,content_type=content_type)
             perm_mapping[perm] = permission
 
-
-        for grp,perms in GROUPS:
+        for grp, perms in GROUPS:
             group = Group.objects.create(name=grp)
             for perm in perms:
                 group.permissions.add(perm_mapping[perm])
 
-
-    def init_builtin_pages(apps,schema_editor)->None:
-        from ..models import Page,Image
-        from ..enums import WikiContentType,WikiPageStatus
+    @staticmethod
+    def init_builtin_pages(apps, schema_editor):
+        from ..models import Page, BuiltinPages
+        from ..enums import WikiContentType, WikiPageStatus
         from pathlib import Path
         import json
 
         page_path = Path(__file__).resolve().parent / "pages"
         json_file = page_path / "pages.json"
+
         if json_file.is_file():
-            with open(json_file,"rt",encoding="utf-8") as ifile:
-                data=json.loads(ifile.read())
+            with open(json_file, "rt", encoding="utf-8") as ifile:
+                data = json.loads(ifile.read())
 
+            version = data["version"]
+            app = data["app"]
+            prefix = data['prefix']
 
-
-            for slug,spec in data.items():
+            for slug, spec in data['pages'].items():
                 filename = page_path / spec['file']
-                with open(filename,"rt",encoding="utf-8") as ifile:
+                with open(filename, "rt", encoding="utf-8") as ifile:
                     content = ifile.read()
 
                 Page.objects.create(slug=slug,
@@ -86,23 +90,29 @@ class Migration(migrations.Migration):
                                     content_type_data=WikiContentType.from_string(spec['content_type']).value,
                                     content=content)
 
+            BuiltinPages.objects.create(app=app, prefix=prefix, version=version)
 
-    def init_builtin_images(apps,schema_edit):
+    @staticmethod
+    def init_builtin_images(apps, schema_edit):
         from pathlib import Path
-        from ..models import Image
+        from ..models import Image, BuiltinImages
         from django.core.files.images import ImageFile
         import json
 
         image_dir = Path(__file__).resolve().parent / "images"
-        images_json_file = image_dir/ "images.json"
+        images_json_file = image_dir / "images.json"
 
         if not images_json_file.is_file():
             return
 
-        with open(images_json_file,"rt",encoding="utf-8") as ifile:
+        with open(images_json_file, "rt", encoding="utf-8") as ifile:
             images_data = json.loads(ifile.read())
 
-        for slug,_spec in images_data.items():
+        version = images_data['version']
+        app = images_data['app']
+        prefix = images_data['prefix']
+
+        for slug, _spec in images_data['images'].items():
             spec = dict(_spec)
             image_basename = spec['image']
             image_filename = image_dir / spec["image"]
@@ -115,14 +125,8 @@ class Migration(migrations.Migration):
                 img.image.save(image_basename,img_file)
             img.save()
 
+        BuiltinImages.objects.create(app=app, prefix=prefix, version=version)
 
-    def init_user_imges(apps,schema_edit)->None:
-        #TODO
-        pass
-
-    def init_user_pages(apps,schema_edit)->None:
-        #TODO
-        pass
 
     operations = [
         migrations.RunPython(init_tinywiki_groups_and_permissions),

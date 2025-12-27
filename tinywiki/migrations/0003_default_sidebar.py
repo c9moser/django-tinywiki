@@ -85,7 +85,7 @@ class Migration(migrations.Migration):
                 SidebarEntry.objects.create(section=section, **item_spec)
 
     dependencies = [
-        ('tinywiki', '0003_sidebarsection_alter_page_status_data_sidebarentry'),
+        ('tinywiki', '0002_initial_data'),
     ]
 
     operations = [

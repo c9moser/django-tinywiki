@@ -76,7 +76,7 @@ class Migration(migrations.Migration):
                 data = json.loads(ifile.read())
 
             version = data["version"]
-            app = data["app"]
+            app = 'tinywiki'
             prefix = data['prefix']
 
             for slug, spec in data['pages'].items():
@@ -109,7 +109,7 @@ class Migration(migrations.Migration):
             images_data = json.loads(ifile.read())
 
         version = images_data['version']
-        app = images_data['app']
+        app = 'tinywiki'
         prefix = images_data['prefix']
 
         for slug, _spec in images_data['images'].items():

@@ -29,7 +29,7 @@ class HomeView(View):
             page = None
         if self.user_can_create_system_pages:
             if settings.USE_BOOTSTRAP:
-                create_tw_home = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page', kwargs={'slug': 'tw-home'})}>{_('create a new page with the slug <i>tw-home</i>')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg'}#house-add\" ></use></svg></a>"  # noqa: E501
+                create_tw_home = f"<a class=\"icon-link icon-link-hover\" href={reverse('tinywiki:page', kwargs={'slug': settings.TINYWIKI_HOME})}>{_(f'create a new page with the slug <i>{settings.TINYWIKI_HOME}</i>')}<svg class=\"bi\"><use xlink:href=\"{settings.settings.STATIC_URL + 'tinywiki/icons/bootstrap-icons.svg'}#house-add\" ></use></svg></a>"  # noqa: E501
             else:
                 create_tw_home = f"<a href={reverse('tinywiki:page', kwargs={'slug': 'tw-home'})}>{_('create a new page with the slug <i>tw-home</i>')}</a>"  # noqa: E501
         else:

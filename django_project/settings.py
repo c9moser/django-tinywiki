@@ -36,6 +36,8 @@ ENV = Env(
     EMAIL_BACKEND=(str, "console"),
 )
 
+TINYWIKI_HOME = "grow-home"
+
 _env_file = Path(ENV.path("DOTENV"))
 if _env_file.is_file():
     ENV.read_env(_env_file)

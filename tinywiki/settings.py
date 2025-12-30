@@ -35,4 +35,6 @@ TINYWIKI_BASE_TEMPLATE = getattr(
             "tinywiki/base.html")
 )
 
+TINYWIKI_HOME = getattr(settings, "TINYWIKI_HOME", "tw-home")
+
 USE_BOOTSTRAP = getattr(settings, "USE_BOOTSTRAP", False)

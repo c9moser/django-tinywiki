@@ -1,7 +1,6 @@
 from pathlib import Path
 from django.conf import settings
 
-from django_project.settings import STATIC_URL
 
 TINYWIKI_USER_CONFIG = getattr(settings,
                                "TINYWIKI_USER_CONFIG",

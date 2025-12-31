@@ -1,4 +1,4 @@
-from django import forms 
+from django import forms
 from .models import Page,Image
 from django.utils.translation import gettext_lazy as _
 
@@ -12,12 +12,14 @@ class PageForm(forms.ModelForm):
             'content_type_data',
             'content',
         ]
-        
+
+
 class PageDeleteForm(forms.Form):
     slug = forms.SlugField(allow_unicode=False,
                            required=False,
                            label=_("Slug"))
-    
+
+
 class PageAdminForm(forms.ModelForm):
     class Meta:
         model = Page
@@ -29,8 +31,8 @@ class PageAdminForm(forms.ModelForm):
             'content_type_data',
             'content',
         ]
-    
-        
+
+
 class ImageUploadView(forms.ModelForm):
     class Meta:
         model = Image
@@ -39,7 +41,8 @@ class ImageUploadView(forms.ModelForm):
             "alt",
             "description",
         ]
-        
+
+
 class ImageEditView(forms.ModelForm):
     class Meta:
         model = Image
@@ -47,8 +50,8 @@ class ImageEditView(forms.ModelForm):
             "alt",
             "description",
         ]
-        
+
+
 class ImageDeleteView(forms.Form):
     slug = forms.SlugField(allow_unicode=False,
                            required=False)
-    

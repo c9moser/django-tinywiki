@@ -27,10 +27,11 @@
     {% endif %}
     {% if user_can_delete_wiki_page %}
     <button class="btn btn-danger"
+        type="button"
         hx-get="{% url 'tinywiki:hx-page-delete' pk=page.pk %}"
         hx-target="#modal-here"
         hx-swap="innerHTML"
-        hx-trigger="clicked"
+        hx-trigger="click"
         data-bs-toggle="modal"
         data-bs-target="#modal-here"
     >{% translate "Delete Page" %}</button>

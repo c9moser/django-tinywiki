@@ -443,4 +443,6 @@ pip-selfcheck.json
 
 django_project/local/
 .data
+.static
+.media
 db.sqlite

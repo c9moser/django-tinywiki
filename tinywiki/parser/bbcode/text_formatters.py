@@ -462,12 +462,12 @@ def render_youtube_video(tag_name: str, value, options, parent, context):
                 #classes += ["float-end", "ms-2"]
             elif pos == "center":
                 div_classes += ["mx-auto", "d-block"]
-                #classes += ["mx-auto", "d-block"]
+                # classes += ["mx-auto", "d-block"]
 
-    if styles:
-        style = f"style=\"{' '.join(styles)}\""
-    else:
-        style = ""
+    # if styles:
+    #     style = f"style=\"{' '.join(styles)}\""
+    # else:
+    #     style = ""
 
     if div_styles:
         div_style = f'style="{"".join(div_styles)}"'

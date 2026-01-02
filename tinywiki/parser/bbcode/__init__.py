@@ -16,7 +16,7 @@ def _():
         PARSER.add_simple_formatter(*i[0], **kwargs)
 
     def add_formatters(formatters):
-        for i in formatters.FORMATTERS:
+        for i in formatters:
             if len(i) == 0:
                 continue
 

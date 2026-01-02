@@ -456,10 +456,10 @@ def render_youtube_video(tag_name: str, value, options, parent, context):
         if settings.USE_BOOTSTRAP:
             if pos == "left" or pos == "start":
                 div_classes += ["float-start", "me-2"]
-                #classes += ["float-start","me-2"]
+                # classes += ["float-start","me-2"]
             elif pos == "right" or pos == "end":
                 div_classes += ["float-end", "ms-2"]
-                #classes += ["float-end", "ms-2"]
+                # classes += ["float-end", "ms-2"]
             elif pos == "center":
                 div_classes += ["mx-auto", "d-block"]
                 # classes += ["mx-auto", "d-block"]

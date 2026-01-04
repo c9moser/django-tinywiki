@@ -36,6 +36,8 @@ TINYWIKI_BASE_TEMPLATE = getattr(
 
 TINYWIKI_HOME = getattr(settings, "TINYWIKI_HOME", "tw-home")
 TINYWIKI_BBCODE_EXTRA_FORMATTERS = getattr(settings, 'TINYWIKI_BBCODE_EXTRA_FORMATTERS', None)
-TINYWIKI_BBCODE_EXTR_SIMPLE_FORMATTERS = getattr(settings, 'TINYWIKI_BBCODE_EXTR_SIMPLE_FORMATTERS', None)
+TINYWIKI_BBCODE_EXTRA_SIMPLE_FORMATTERS = getattr(settings,
+                                                  'TINYWIKI_BBCODE_EXTRA_SIMPLE_FORMATTERS',
+                                                  None)
 
 USE_BOOTSTRAP = getattr(settings, "USE_BOOTSTRAP", False)

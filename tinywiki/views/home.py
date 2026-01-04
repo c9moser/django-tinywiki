@@ -12,7 +12,9 @@ from ..models import Page
 from ..enums import WikiPageStatus
 from django.utils.translation import ngettext, gettext as _
 from ..import settings
+
 # Create your views here.
+
 
 class HomeView(View):
     template_name = "tinywiki/home/home.html"

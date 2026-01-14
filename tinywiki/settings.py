@@ -38,8 +38,8 @@ USE_BOOTSTRAP = getattr(settings, "USE_BOOTSTRAP", True)
 TINYWIKI_BASE_TEMPLATE = getattr(
     settings,
     "TINYWIKI_BASE_TEMPLATE",
-    getattr(settings,
-            "BASE_TEMPLATE",
-            ("tinywiki/bs-base.html" if USE_BOOTSTRAP
-             else "tinywiki/base.html")
+    getattr(
+        settings, "BASE_TEMPLATE",
+        "tinywiki/bs-base.html" if USE_BOOTSTRAP else "tinywiki/base.html"
+    )
 )

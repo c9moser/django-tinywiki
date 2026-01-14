@@ -26,13 +26,6 @@ TINYWIKI_BOOSTRAP_TAGS = {
     }
 }
 
-TINYWIKI_BASE_TEMPLATE = getattr(
-    settings,
-    "TINYWIKI_BASE_TEMPLATE",
-    getattr(settings,
-            "BASE_TEMPLATE",
-            "tinywiki/base.html")
-)
 
 TINYWIKI_HOME = getattr(settings, "TINYWIKI_HOME", "tw-home")
 TINYWIKI_BBCODE_EXTRA_FORMATTERS = getattr(settings, 'TINYWIKI_BBCODE_EXTRA_FORMATTERS', None)
@@ -40,4 +33,13 @@ TINYWIKI_BBCODE_EXTRA_SIMPLE_FORMATTERS = getattr(settings,
                                                   'TINYWIKI_BBCODE_EXTRA_SIMPLE_FORMATTERS',
                                                   None)
 
-USE_BOOTSTRAP = getattr(settings, "USE_BOOTSTRAP", False)
+USE_BOOTSTRAP = getattr(settings, "USE_BOOTSTRAP", True)
+
+TINYWIKI_BASE_TEMPLATE = getattr(
+    settings,
+    "TINYWIKI_BASE_TEMPLATE",
+    getattr(settings,
+            "BASE_TEMPLATE",
+            ("tinywiki/bs-base.html" if USE_BOOTSTRAP
+             else "tinywiki/base.html")
+)

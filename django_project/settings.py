@@ -124,6 +124,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'tinywiki.context_processors.sidebar',
+                'tinywiki.context_processors.base_template',
             ],
         },
     },

@@ -44,7 +44,7 @@ FORMATTERS=[
         ('wiki', render_wiki_link),
         {
             'strip': True,
-            'swallow_tailin_newline': True,
+            'swallow_trailing_newline': True,
             'standalone': True
         }
     ),

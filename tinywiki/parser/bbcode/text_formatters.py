@@ -355,7 +355,12 @@ def render_table_header(tag_name: str, value, options, parent, context) -> str:
                     ):
                 classes.append(f"table-{options[tag_name]}")
     class_attr = f"class=\"{' '.join(classes)}\"" if classes else ""
+
+    if 'shrink-to-fit' in options:
+        extra_attributes.append('style="width:1%;text-wrap:nowrap;"')
+
     return f"<th {class_attr} {' '.join(extra_attributes)}>{value}</th>"
+
 
 def render_table_data(tag_name: str, value, options, parent, context) -> str:
     extra_attributes = []
@@ -377,6 +382,9 @@ def render_table_data(tag_name: str, value, options, parent, context) -> str:
                         "dark"
                     ):
                 classes.append(f"table-{options[tag_name]}")
+    if 'shrink-to-fit' in options:
+        extra_attributes.append('style="width:1%;text-wrap:nowrap;"')
+
     class_attr = f"class=\"{' '.join(classes)}\"" if classes else ""
     return f"<td {class_attr} {' '.join(extra_attributes)}>{value}</td>"
 

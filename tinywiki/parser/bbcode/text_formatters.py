@@ -53,7 +53,6 @@ def render_wiki_url(tag_name: str, value, options, parent, context) -> str:
 def render_wiki_link(tag_name: str, value, options, parent, context):
     if tag_name in options:
         slug = options[tag_name]
-        print("slug", slug)
         try:
             page = models.Page.objects.get(slug=slug)
             title = page.title
@@ -337,13 +336,12 @@ def render_table_row(tag_name: str, value, options, parent, context) -> str:
 def render_table_header(tag_name: str, value, options, parent, context) -> str:
     extra_attributes = []
     classes = []
-    print("options in table header", options)
+
     if "colspan" in options:
         extra_attributes.append(f"colspan=\"{options['colspan']}\"")
     if "rowspan" in options:
         extra_attributes.append(f"rowspan=\"{options['rowspan']}\"")
     if 'shrink-to-fit' in options or 'shrink' in options:
-        print("shrink-to-fit option found in table header")
         extra_attributes.append("style=\"width:1%;text-wrap:nowrap;\"")
 
     if settings.USE_BOOTSTRAP:
@@ -367,7 +365,6 @@ def render_table_header(tag_name: str, value, options, parent, context) -> str:
 def render_table_data(tag_name: str, value, options, parent, context) -> str:
     extra_attributes = []
     classes = []
-    print("options in table data", options)
 
     if "colspan" in options:
         extra_attributes.append(f"colspan=\"{options['colspan']}\"")
@@ -397,11 +394,6 @@ def render_table_data(tag_name: str, value, options, parent, context) -> str:
 def render_youtube_video(tag_name: str, value, options, parent, context):
     if tag_name not in options:
         return ""
-
-    if 'alt' in options:
-        alt = options['alt']
-    else:
-        alt = ""
 
     if settings.USE_BOOTSTRAP:
         styles = []
